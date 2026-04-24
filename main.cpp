@@ -1,5 +1,6 @@
 #include "baby.cpp"
 #include <stdlib.h>
+#include "graphics/window.cpp"
 
 void reverseString(char *str)
 {
@@ -45,6 +46,7 @@ int main(int argc, char *argv[])
     int program[64];
     memset(program, 0, 64 * (sizeof(int)));
 
+    open_window();
     if (argc < 2)
     {
         printf("no file given, aborting...\n");
