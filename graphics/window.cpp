@@ -69,7 +69,7 @@ int draw_memory(int memset[][32])
             for (int j = 0; j < 32; j++)
             {
                 int rect_index = (i * BABY_MEMORY_SIZE) + j;
-                char cur_byte = current_row >> (32 - j) & 0b1; // mask out the least significant bit
+                char cur_byte = current_row >> (31 - j) & 0b1; // mask out the least significant bit
                 if (cur_byte)
                 {
                     rects[rect_index] = {rectangle_width * j + (WINDOW_WIDTH * k), rect_top_offset, rectangle_width, rectangle_height};
