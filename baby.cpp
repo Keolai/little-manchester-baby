@@ -8,24 +8,26 @@
 struct sys_t baby; // I dont like global variable
 int opcount = 0;
 
-int run(int *arr)
-{
-
-    /* initialize */
+sys_t init_baby(int *arr){
+/* initialize */
     baby.pc = 0;
     baby.acc = 0;
     memset(baby.mem, 0, sizeof(baby.mem));
     program_inject(arr);
     baby.program_end = false;
-    /* done initializing */
 
+    return baby;
+}
+
+sys_t run()
+{
     /* run loop */
     while (baby.program_end == false)
     {
         step();
         opcount++;
     }
-    printf("result:%d\n", baby.mem[27]);
+    // printf("result:%d\n", baby.mem[27]);
     printf("opcount:%d\n", opcount);
 
     printf("memory dump at time of completion:\n");
@@ -33,7 +35,7 @@ int run(int *arr)
         printf("%d: %x\n",i,baby.mem[i]); 
     }
 
-    return 0;
+    return baby;
 }
 
 int step()

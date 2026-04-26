@@ -2,6 +2,14 @@
 #include <stdlib.h>
 #include "graphics/window.cpp"
 
+void deep_copy(int *dest, int *src, int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        dest[i] = src[i];
+    }
+}
+
 void reverseString(char *str)
 {
     int start = 0;
@@ -46,7 +54,7 @@ int main(int argc, char *argv[])
     int program[64];
     memset(program, 0, 64 * (sizeof(int)));
 
-    open_window();
+    init_window();
     if (argc < 2)
     {
         printf("no file given, aborting...\n");
@@ -79,11 +87,19 @@ int main(int argc, char *argv[])
         program[i] = value;
         i++;
     }
-    for (int j = 0; j < 64; j++)
-    {
-        printf("%d\n",program[j]);
-    }
+    // for (int j = 0; j < 64; j++)
+    // {
+    //     printf("%d\n",program[j]);
+    // }
     fclose(file);
 
-    run(program);
+    int memory_states[2][32];
+    // draw_memory(program);
+    sys_t start_state = init_baby(program);
+    deep_copy(memory_states[0], start_state.mem, 32);
+    sys_t finish = run();
+    deep_copy(memory_states[1], finish.mem, 32);
+    draw_memory(memory_states);
+    loop();
+    return 0;
 }

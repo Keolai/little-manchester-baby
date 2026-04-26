@@ -11,6 +11,7 @@ typedef struct sys_t
 };
 int program_inject(int *);
 int step();
-int run(int *);
+sys_t run();
+sys_t init_baby(int *);
 
 #endif

@@ -1,6 +1,6 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
-int open_window();
-
+int init_window();
+int quit_window();
 #endif
